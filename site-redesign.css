@@ -153,7 +153,6 @@ nav {
 .text-link { color: #f1f8fc; text-decoration: underline; text-underline-offset: .4rem; font-size: .95rem; font-weight: 600; }
 .text-link:hover { color: #87e8f7; }
 .hero .hero-caption { margin: 2.3rem 0 0; color: #aabfce; font-size: .83rem; }
-.image-disclaimer { position: absolute; right: max(6rem, calc((100vw - 1340px) / 2)); bottom: 1.2rem; color: #c7d5df; font-size: .7rem; }
 
 .tech-stack { padding: 1.45rem 5vw 1.65rem; background: #0a1a2b; border-color: var(--line); }
 .stack-label { margin: 0 0 .85rem; color: #91afc2; font-size: .68rem; }
@@ -249,7 +248,6 @@ nav {
 }
 .portfolio .section-heading > p:not(.eyebrow) { color: #486477; }
 .portfolio .eyebrow { color: #086489; }
-.visual-note { display: inline-block; margin-top: .75rem; color: #60788a; font-size: .8rem; }
 .project-card {
     min-width: 0;
     display: flex;
@@ -311,7 +309,6 @@ footer span { color: #8ca7ba !important; }
     .hero-photo { object-position: 60% center; }
     .hero::before { background: linear-gradient(0deg, #061323 0%, rgba(6, 19, 35, .96) 38%, rgba(6, 19, 35, .52) 80%, rgba(6, 19, 35, .33)); }
     .hero h1 { font-size: clamp(2.85rem, 10vw, 4rem); }
-    .image-disclaimer { left: 5vw; right: auto; bottom: .6rem; }
     .services-grid, .portfolio { padding: 4rem 5vw; }
     .why-us, .contact-section { grid-template-columns: 1fr; gap: 1.7rem; padding: 4rem 5vw; }
     .why-us h2 { max-width: none; }
