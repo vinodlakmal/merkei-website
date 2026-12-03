@@ -1,385 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merkei Solutions | Enterprise Cloud & Infrastructure Architect</title>
-    <meta name="description" content="Strategic Multicloud Architecting, Secure Messaging Gateways, and High-Availability Systems by Vinod Lakmal. ISO 27001 aligned infrastructure.">
-    <link rel="canonical" href="https://merkeisolutions.com/">
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://merkeisolutions.com/">
-    <meta property="og:title" content="Merkei Solutions | Enterprise Cloud & Infrastructure Architect">
-    <meta property="og:description" content="Strategic Multicloud Architecting, Secure Messaging Gateways, and High-Availability Systems by Vinod Lakmal. ISO 27001 aligned infrastructure.">
-    <meta property="og:image" content="https://merkeisolutions.com/images/og-banner.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Merkei Solutions | Enterprise Cloud & Infrastructure Architect">
-    <meta name="twitter:description" content="Strategic Multicloud Architecting, Secure Messaging Gateways, and High-Availability Systems by Vinod Lakmal. ISO 27001 aligned infrastructure.">
-    <meta name="twitter:image" content="https://merkeisolutions.com/images/og-banner.jpg">
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Merkei Solutions",
-      "url": "https://merkeisolutions.com",
-      "logo": "https://merkeisolutions.com/images/og-banner.jpg",
-      "email": "info@merkeisolutions.com",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "Customer Support",
-        "email": "info@merkeisolutions.com"
-      }
-    }
-    </script>
-    <!-- Performance: preconnect to external origins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <style>
-        :root {
-            --primary: #0062ff;
-            --secondary: #00c2ff;
-            --bg: #020617;
-            --card-bg: rgba(255, 255, 255, 0.04);
-            --border: rgba(255, 255, 255, 0.1);
-        }
-        body { 
-            margin: 0; font-family: 'Inter', sans-serif; background: radial-gradient(circle at top, #0a192f, #020617); color: white; line-height: 1.6; scroll-behavior: smooth; 
-            cursor: default; -webkit-user-select: none; -ms-user-select: none; user-select: none; 
-        }
-        a, button, .whatsapp, .card i { cursor: pointer; }
-        input, textarea { cursor: text; -webkit-user-select: auto; user-select: auto; }
-        
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border); }
-        .logo { font-size: 1.6rem; font-weight: bold; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .nav-links { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
-        .nav-links a { color: white; text-decoration: none; font-weight: 600; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--secondary); text-shadow: 0 0 10px rgba(0,194,255,0.5); }
-        header { text-align: center; padding: 140px 10% 100px; }
-        header h1 { font-size: 3.8rem; margin-bottom: 25px; background: linear-gradient(to right, #fff, #999); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1; }
-        header p { color: #aaa; max-width: 800px; margin: auto; font-size: 1.25rem; }
-        @keyframes pulse { 0%{box-shadow:0 4px 15px rgba(0,98,255,0.3)} 50%{box-shadow:0 4px 25px rgba(0,194,255,0.7)} 100%{box-shadow:0 4px 15px rgba(0,98,255,0.3)} }
-        .btn { display: inline-block; padding: 16px 40px; background: linear-gradient(to right, var(--primary), var(--secondary)); color: white; text-decoration: none; border-radius: 8px; font-weight: bold; margin-top: 40px; transition: all 0.3s ease; animation: pulse 2.5s infinite; }
-        .btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 10px 30px rgba(0,194,255,0.8); animation: none; }
-        .tech-stack { padding: 60px 10%; text-align: center; background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-        .tech-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 30px; font-size: 1.1rem; color: #888; }
-        @keyframes float { 0%{transform:translateY(0px)} 50%{transform:translateY(-12px)} 100%{transform:translateY(0px)} }
-        .tech-icons span { display: flex; align-items: center; gap: 10px; transition: 0.3s; }
-        .tech-icons span:nth-child(1){animation:float 3s ease-in-out infinite}
-        .tech-icons span:nth-child(2){animation:float 3.5s ease-in-out infinite 0.5s}
-        .tech-icons span:nth-child(3){animation:float 3s ease-in-out infinite 1s}
-        .tech-icons span:nth-child(4){animation:float 3.2s ease-in-out infinite 1.5s}
-        .tech-icons span:nth-child(5){animation:float 3.5s ease-in-out infinite 0.2s}
-        .tech-icons span:nth-child(6){animation:float 3s ease-in-out infinite 0.8s}
-        .tech-icons span:hover { color: var(--secondary); transform: scale(1.2) !important; animation-play-state: paused; text-shadow: 0 0 15px rgba(0,194,255,0.4); }
-        .tech-icons i { font-size: 2rem; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 100px 10%; }
-        .card { background: var(--card-bg); padding: 45px; border-radius: 20px; border: 1px solid var(--border); transition: 0.4s; }
-        .card:hover { border-color: var(--secondary); background: rgba(255,255,255,0.07); transform: translateY(-10px); }
-        .card i { color: var(--secondary); font-size: 2.8rem; margin-bottom: 25px; transition: transform 0.4s ease; }
-        .card:hover i { transform: scale(1.1) rotate(5deg); }
-        .card ul { margin: 15px 0 0; padding-left: 18px; color: #666; font-size: 0.88rem; line-height: 1.9; }
-        .card:hover ul li { color: #888; }
-        .why-us { padding: 100px 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-        .why-us h2 { font-size: 2.5rem; margin-bottom: 20px; }
-        .why-box { margin-bottom: 25px; display: flex; gap: 20px; transition: transform 0.3s; }
-        .why-box:hover { transform: translateX(10px); }
-        .why-box i { color: #2ecc71; font-size: 1.5rem; margin-top: 5px; }
-        .portfolio { background: rgba(0,0,0,0.4); padding: 100px 10%; }
-        .project-card { background: rgba(255,255,255,0.03); margin-bottom: 35px; padding: 40px; border-radius: 20px; border-left: 6px solid var(--primary); transition: 0.3s; }
-        .project-card:hover { background: rgba(255,255,255,0.05); border-left: 6px solid var(--secondary); transform: translateX(5px); }
-        .tag { font-size: 0.8rem; background: rgba(0,98,255,0.15); padding: 6px 14px; border-radius: 6px; margin-right: 10px; color: var(--secondary); border: 1px solid rgba(0,194,255,0.2); display: inline-block; margin-top: 10px; transition: all 0.3s; }
-        .tag:hover { background: var(--secondary); color: #000; font-weight: bold; }
-        .contact-section { padding: 100px 10%; }
-        form { max-width: 650px; margin: auto; padding: 50px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border); }
-        input, textarea { width: 100%; padding: 18px; margin-bottom: 25px; background: rgba(0,0,0,0.4); border: 1px solid var(--border); color: white; border-radius: 10px; box-sizing: border-box; font-family: inherit; font-size: 1rem; transition: border 0.3s; }
-        input:focus, textarea:focus { outline: none; border-color: var(--secondary); background: rgba(0,0,0,0.6); }
-        button { width: 100%; padding: 20px; background: linear-gradient(to right, var(--primary), var(--secondary)); border: none; color: white; font-weight: bold; border-radius: 10px; cursor: pointer; font-size: 1.1rem; transition: 0.3s; }
-        button:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,194,255,0.5); }
-        footer { text-align: center; padding: 60px; color: #555; border-top: 1px solid var(--border); font-size: 0.95rem; }
-        .whatsapp { position: fixed; bottom: 30px; right: 30px; background: #25D366; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; color: white; text-decoration: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 1000; transition: 0.3s; }
-        .whatsapp:hover { transform: scale(1.1) rotate(10deg); }
-        /* Mobile nav toggle */
-        .nav-toggle { display: none; background: none; border: 1px solid var(--border); color: white; font-size: 1.4rem; padding: 6px 12px; border-radius: 6px; cursor: pointer; width: auto; }
-        @media (max-width: 992px) {
-            .why-us { grid-template-columns: 1fr; }
-            header h1 { font-size: 2.8rem; }
-            .nav-toggle { display: block; }
-            .nav-links { display: none; flex-direction: column; gap: 0; position: absolute; top: 70px; left: 0; right: 0; background: rgba(0,0,0,0.95); border-bottom: 1px solid var(--border); padding: 10px 0; }
-            .nav-links.open { display: flex; }
-            .nav-links li a { display: block; padding: 14px 10%; }
-            .nav-email { display: none; }
-        }
-    </style>
-    <link rel="stylesheet" href="site-redesign.css?v=imagery-3">
-    <link rel="stylesheet" href="contact-bot.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#133d3b">
+  <title>Merkei Solutions | Websites, Cloud & IT Systems</title>
+  <meta name="description" content="Merkei Solutions builds websites, custom platforms, cloud infrastructure and secure IT systems for businesses that need dependable technology.">
+  <link rel="canonical" href="https://merkeisolutions.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://merkeisolutions.com/">
+  <meta property="og:title" content="Merkei Solutions | Websites, Cloud & IT Systems">
+  <meta property="og:description" content="Websites, digital platforms and dependable infrastructure, designed and delivered with care.">
+  <meta property="og:image" content="https://merkeisolutions.com/images/og-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Merkei Solutions","url":"https://merkeisolutions.com/","logo":"https://merkeisolutions.com/images/og-banner.jpg","email":"info@merkeisolutions.com","contactPoint":{"@type":"ContactPoint","contactType":"Sales","email":"info@merkeisolutions.com"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="merkei-home.css?v=1">
+  <link rel="stylesheet" href="contact-bot.css">
+  <script src="lucide.min.js" defer></script>
+  <script src="home.js" defer></script>
+  <script src="contact-bot.js" defer></script>
 </head>
 <body>
-
-<a class="skip-link" href="#main-content">Skip to content</a>
-<nav aria-label="Main navigation">
-    <a class="logo" href="index.html" aria-label="Merkei Solutions home">MERKEI<span>SOLUTIONS</span></a>
-    <ul class="nav-links" id="nav-links">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#case-studies">Case Studies</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li class="nav-bot-item"><a href="#contact" data-bot-trigger aria-haspopup="dialog" aria-controls="contact-bot" aria-expanded="false">Let's talk</a></li>
-    </ul>
-    <a class="nav-contact" href="#contact" data-bot-trigger aria-haspopup="dialog" aria-controls="contact-bot" aria-expanded="false">Let's talk</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
-</nav>
-<script>
-    (function() {
-        var btn = document.getElementById('nav-toggle');
-        var menu = document.getElementById('nav-links');
-        btn.addEventListener('click', function() {
-            var open = menu.classList.toggle('open');
-            btn.setAttribute('aria-expanded', open);
-        });
-        menu.querySelectorAll('a').forEach(function(a) {
-            a.addEventListener('click', function() {
-                menu.classList.remove('open');
-                btn.setAttribute('aria-expanded', false);
-            });
-        });
-    })();
-</script>
-
-<section id="contact-bot" class="contact-bot" role="dialog" aria-labelledby="bot-title" aria-describedby="bot-description" tabindex="-1" hidden>
-    <div class="bot-header">
-        <div>
-            <p class="bot-kicker">MERKEI SOLUTIONS</p>
-            <h2 id="bot-title">Quick project guide</h2>
-            <p id="bot-description">Automated help, not a live agent.</p>
-        </div>
-        <button id="bot-close" class="bot-close" type="button" aria-label="Close project guide">&times;</button>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="shell nav-inner">
+      <a class="logo" href="#top" aria-label="Merkei Solutions home"><span class="logo-symbol" aria-hidden="true">M<span>.</span></span><span>MERKEI <strong>SOLUTIONS</strong></span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a><a href="#services">Services</a><a href="#process">Our process</a><a href="#case-studies">Work</a><a href="#faq">FAQ</a>
+        <a class="mobile-contact-link" href="#contact">Get in touch</a>
+      </div>
+      <a class="button button-dark nav-cta" href="#contact">Let's talk <i data-lucide="arrow-up-right"></i></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><i data-lucide="menu"></i></button>
     </div>
-    <div class="bot-content">
-        <div id="bot-log" class="bot-log" role="log" aria-label="Project guide conversation" aria-live="polite" aria-relevant="additions">
-            <p class="bot-message bot-message-assistant">Hi! What are you working on? Choose a topic or ask a quick question.</p>
-        </div>
-        <div class="bot-topics" aria-label="Common topics">
-            <button type="button" data-bot-topic="cloud">Cloud &amp; infrastructure</button>
-            <button type="button" data-bot-topic="messaging">Secure messaging</button>
-            <button type="button" data-bot-topic="esim">eSIM &amp; web apps</button>
-            <button type="button" data-bot-topic="pricing">Pricing &amp; timeline</button>
-        </div>
-        <form id="bot-form" class="bot-compose">
-            <label for="bot-question">Ask a quick question</label>
-            <div class="bot-compose-row">
-                <input id="bot-question" type="text" maxlength="300" autocomplete="off" placeholder="Type your question" required>
-                <button type="submit">Send</button>
-            </div>
-        </form>
-        <button id="bot-continue" class="bot-continue" type="button">Continue to contact form</button>
-        <p class="bot-note">Your chat stays in this browser. Nothing is sent until you submit the contact form.</p>
-    </div>
-</section>
-<script src="contact-bot.js" defer></script>
+  </nav>
 
-<main id="main-content">
-<header class="hero">
-    <img class="hero-photo" src="images/hero-infrastructure.webp" alt="" fetchpriority="high">
-    <div class="hero-content">
-        <p class="eyebrow">INFRASTRUCTURE / CLOUD / SECURE MESSAGING</p>
-        <h1>Infrastructure that<br><em>stays ready.</em></h1>
-        <p class="hero-lede">Design, build and support for resilient IT environments—from multicloud architecture to carrier-grade messaging.</p>
-        <p class="hero-caption">Enterprise infrastructure, shaped around your environment.</p>
-    </div>
-</header>
+  <main id="main-content">
+    <header class="hero" id="top">
+      <img class="hero-photo" src="images/hero-infrastructure.webp" alt="" fetchpriority="high">
+      <div class="hero-overlay"></div>
+      <div class="shell hero-inner">
+        <p class="eyebrow light"><span class="eyebrow-line"></span> DIGITAL SOLUTIONS / CLOUD / IT</p>
+        <h1>Merkei<br><em>Solutions.</em></h1>
+        <p class="hero-lede">Websites, digital platforms and dependable infrastructure for businesses ready to move forward.</p>
+        <div class="hero-actions"><a class="button button-coral" href="#contact">Tell us what you need <i data-lucide="arrow-up-right"></i></a><a class="hero-link" href="#services">Explore our services <i data-lucide="arrow-down"></i></a></div>
+      </div>
+      <div class="hero-side-note">BUILT FOR THE WORK BEHIND YOUR BUSINESS</div>
+    </header>
 
-<section class="tech-stack" aria-label="Technology experience">
-    <p class="stack-label">TECHNOLOGY EXPERIENCE</p>
-    <div class="tech-icons">
-        <span><i class="fab fa-docker"></i> Docker</span>
-        <span><i class="fab fa-microsoft"></i> Azure</span>
-        <span><i class="fab fa-python"></i> Python</span>
-        <span><i class="fab fa-linux"></i> Linux</span>
-        <span><i class="fas fa-shield-alt"></i> Cloudflare</span>
-        <span><i class="fas fa-network-wired"></i> SMPP/SMS</span>
-    </div>
-</section>
+    <section class="trust-band" aria-label="What to expect"><div class="shell trust-grid"><div><i data-lucide="messages-square"></i><span>Direct conversations</span></div><div><i data-lucide="scan-search"></i><span>Solutions shaped to your needs</span></div><div><i data-lucide="life-buoy"></i><span>Support beyond launch</span></div></div></section>
 
-<section class="services-grid" id="services">
-    <div class="section-heading">
-        <p class="eyebrow">WHAT WE DO</p>
-        <h2>Practical engineering for critical systems.</h2>
-        <p>From first architecture decisions to day-two operations, we focus on systems that are clear to run and built to endure.</p>
-    </div>
-    <article class="card service-card service-card--systems">
-        <div class="service-card-top"><span class="service-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span><span class="service-category">PLATFORM OPERATIONS</span></div>
-        <h3>Systems Orchestration</h3>
-        <p>Containerized environments designed for dependable deployment, recovery and day-to-day operation.</p>
-        <ul class="service-capabilities" aria-label="Systems orchestration capabilities">
-            <li>Containers</li><li>Deployment workflows</li><li>Service health</li>
-        </ul>
-        <a class="service-project" href="360-assessment.html">See a platform deployment</a>
-    </article>
-    <article class="card service-card service-card--cloud">
-        <div class="service-card-top"><span class="service-icon"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i></span><span class="service-category">CLOUD ARCHITECTURE</span></div>
-        <h3>Multicloud Architecting</h3>
-        <p>Secure, cost-conscious architecture across Azure, GCP and specialized hosting environments.</p>
-        <ul class="service-capabilities" aria-label="Multicloud architecture capabilities">
-            <li>Hybrid design</li><li>Cloud networking</li><li>Cost planning</li>
-        </ul>
-        <a class="service-project" href="cloud-migration.html">See a cloud migration</a>
-    </article>
-    <article class="card service-card service-card--messaging">
-        <div class="service-card-top"><span class="service-icon"><i class="fas fa-lock" aria-hidden="true"></i></span><span class="service-category">TELECOM SYSTEMS</span></div>
-        <h3>Secure Messaging</h3>
-        <p>Jasmin SMS Gateway and SMPP delivery for financial alerts, verification and global OTP services.</p>
-        <ul class="service-capabilities" aria-label="Secure messaging capabilities">
-            <li>Jasmin SMS</li><li>SMPP connectivity</li><li>OTP delivery</li>
-        </ul>
-        <a class="service-project" href="sms-gateway.html">See a messaging project</a>
-    </article>
-    <article class="card service-card service-card--office">
-        <div class="service-card-top"><span class="service-icon"><i class="fas fa-building" aria-hidden="true"></i></span><span class="service-category">WORKPLACE INFRASTRUCTURE</span></div>
-        <h3>Office IT Infrastructure</h3>
-        <p>Connected workplaces from physical cabling to identity, email, servers and communications.</p>
-        <ul class="service-capabilities" aria-label="Office IT capabilities">
-            <li>Domain &amp; DNS</li><li>M365 or self-hosted email</li><li>NAS, AD &amp; backup</li><li>Cabling &amp; networks</li><li>VoIP / 3CX</li>
-        </ul>
-        <a class="service-project" href="office-setup.html">See an office infrastructure project</a>
-    </article>
-</section>
+    <section class="section about-section" id="about" aria-labelledby="about-title"><div class="shell about-grid"><div><p class="eyebrow"><span class="eyebrow-line"></span> ABOUT MERKEI</p><h2 id="about-title">Technology should make the next step <em>easier.</em></h2></div><div class="about-copy"><p>Merkei Solutions brings web development, cloud engineering and IT infrastructure together. We work from the real problem: how your customers find you, how your team gets work done and what your systems need to keep running.</p><p>That means a clear plan before implementation, practical decisions during delivery and a result you can operate with confidence.</p><a class="text-link" href="#process">See how we work <i data-lucide="arrow-right"></i></a></div></div></section>
 
-<section class="why-us">
-    <div>
-        <p class="eyebrow">THE WAY WE WORK</p>
-        <h2>Built for the whole lifecycle.</h2>
-        <p class="why-lede">Good infrastructure is easier to operate, easier to secure and easier to evolve. We bring architecture and implementation together so the result works beyond launch day.</p>
-    </div>
-    <div>
-        <div class="why-box">
-            <i class="fas fa-check-circle"></i>
-            <div>
-                <strong>Resilience by design</strong>
-                <p>Plan for recovery and maintainability from the beginning.</p>
-            </div>
-        </div>
-        <div class="why-box">
-            <i class="fas fa-check-circle"></i>
-            <div>
-                <strong>Clear cost decisions</strong>
-                <p>Make capacity and cloud choices with visibility into ongoing cost.</p>
-            </div>
-        </div>
-        <div class="why-box">
-            <i class="fas fa-check-circle"></i>
-            <div>
-                <strong>Security in the architecture</strong>
-                <p>Consider access, segmentation and protection at every layer.</p>
-            </div>
-        </div>
-    </div>
-</section>
+    <section class="section services-section" id="services" aria-labelledby="services-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> WHAT WE DO</p><h2 id="services-title">Digital work, from the<br><em>front door to the foundation.</em></h2></div><p>Choose the piece you need now. We can help with the customer-facing experience and the systems that support it.</p></div><div class="service-grid">
+      <article class="service-card"><span class="service-count">01 / WEB</span><div class="service-icon"><i data-lucide="panels-top-left"></i></div><h3>Websites &amp; eCommerce</h3><p>Fast, clear business websites and online stores built around the way customers actually browse and buy.</p><a href="web-portfolio.html">Explore web work <i data-lucide="arrow-up-right"></i></a></article>
+      <article class="service-card"><span class="service-count">02 / SOFTWARE</span><div class="service-icon"><i data-lucide="app-window"></i></div><h3>Custom Apps &amp; Portals</h3><p>Purpose-built tools for inventory, ordering, partner access and workflows that do not fit off-the-shelf software.</p><a href="esim-inventory.html">Explore a platform <i data-lucide="arrow-up-right"></i></a></article>
+      <article class="service-card"><span class="service-count">03 / CLOUD</span><div class="service-icon"><i data-lucide="cloud-cog"></i></div><h3>Cloud Architecture</h3><p>Cloud and hybrid environments planned for sensible cost, secure access and room to grow.</p><a href="cloud-migration.html">Explore cloud work <i data-lucide="arrow-up-right"></i></a></article>
+      <article class="service-card"><span class="service-count">04 / OPERATIONS</span><div class="service-icon"><i data-lucide="blocks"></i></div><h3>Systems &amp; DevOps</h3><p>Container deployments, automation and service health so important systems stay easier to run.</p><a href="360-assessment.html">Explore a deployment <i data-lucide="arrow-up-right"></i></a></article>
+      <article class="service-card"><span class="service-count">05 / TELECOM</span><div class="service-icon"><i data-lucide="radio-tower"></i></div><h3>Secure Messaging</h3><p>SMS gateway and SMPP integrations for alerts, verification and high-volume communication.</p><a href="sms-gateway.html">Explore messaging work <i data-lucide="arrow-up-right"></i></a></article>
+      <article class="service-card"><span class="service-count">06 / WORKPLACE</span><div class="service-icon"><i data-lucide="network"></i></div><h3>Office IT &amp; Networks</h3><p>Connected workplaces covering networks, identity, email, servers, backups and communications.</p><a href="office-setup.html">Explore office IT work <i data-lucide="arrow-up-right"></i></a></article>
+    </div></div></section>
 
-<section id="case-studies" class="portfolio">
-    <div class="section-heading">
-        <p class="eyebrow">SELECTED WORK</p>
-        <h2>Work across complex environments.</h2>
-        <p>Explore examples spanning telecom platforms, secure networks and cloud transformation.</p>
-    </div>
+    <section class="section process-section" id="process" aria-labelledby="process-title"><div class="shell process-grid"><div class="process-intro"><p class="eyebrow"><span class="eyebrow-line"></span> OUR PROCESS</p><h2 id="process-title">From first conversation to <em>working system.</em></h2><p>Every project starts with understanding what needs to change. The steps stay visible from there.</p><a class="button button-dark" href="#contact">Start a conversation <i data-lucide="arrow-up-right"></i></a></div><div class="process-steps"><div class="process-step"><span>01</span><div><h3>Understand the brief</h3><p>We discuss your goals, existing setup, constraints and what success should look like.</p></div><i data-lucide="notebook-pen"></i></div><div class="process-step"><span>02</span><div><h3>Design and build</h3><p>We choose a practical approach, implement it and review the important details with you.</p></div><i data-lucide="workflow"></i></div><div class="process-step"><span>03</span><div><h3>Launch and support</h3><p>We put the work into service, hand over what matters and discuss the support you need next.</p></div><i data-lucide="rocket"></i></div></div></div></section>
 
-    <div class="project-card featured-project">
-        <img src="images/case-esim-inventory.webp" alt="Conceptual eSIM inventory dashboard on a monitor and phone" loading="lazy">
-        <div class="project-content">
-        <h3>eSIM Inventory Platform</h3>
-        <p>A B2B reseller platform for eSIM inventory, carrier package orders, prepaid wallets and OTP delivery.</p>
-        <a href="esim-inventory.html" class="case-link">View case study &amp; demo</a>
-        <div><span class="tag">Node.js</span> <span class="tag">SQLite</span> <span class="tag">Telecom APIs</span> <span class="tag">Docker</span></div>
-        </div>
-    </div>
+    <section class="section work-section" id="case-studies" aria-labelledby="work-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> SELECTED WORK</p><h2 id="work-title">See the work<br><em>behind the words.</em></h2></div><p>Examples across digital platforms, messaging and infrastructure. Open a project for the details.</p></div><div class="work-grid">
+      <article class="work-card work-card-featured"><img src="images/case-esim-inventory.webp" alt="Concept illustration of an eSIM inventory dashboard" loading="lazy"><div><span class="work-type">CUSTOM PLATFORM / TELECOM</span><h3>eSIM Inventory Platform</h3><p>Inventory, partner ordering and wallet flows in one reseller platform.</p><a href="esim-inventory.html">View project <i data-lucide="arrow-up-right"></i></a></div></article>
+      <article class="work-card"><img src="images/case-web-commerce.webp" alt="Concept illustration of a web storefront" loading="lazy"><div><span class="work-type">WEB / ECOMMERCE</span><h3>Web Application &amp; Commerce</h3><p>A responsive digital experience with payment and backend integrations.</p><a href="web-portfolio.html">View project <i data-lucide="arrow-up-right"></i></a></div></article>
+      <article class="work-card"><img src="images/case-sms-gateway.webp" alt="Concept illustration of secure messaging equipment" loading="lazy"><div><span class="work-type">MESSAGING / INFRASTRUCTURE</span><h3>Enterprise SMS Gateway</h3><p>Jasmin SMS and SMPP infrastructure for dependable message delivery.</p><a href="sms-gateway.html">View project <i data-lucide="arrow-up-right"></i></a></div></article>
+      <article class="work-card"><img src="images/case-cloud-migration.webp" alt="Concept illustration of a cloud-connected workspace" loading="lazy"><div><span class="work-type">CLOUD / WORKPLACE</span><h3>Cloud &amp; Workspace Migration</h3><p>Identity, cloud networking and collaboration brought into a connected environment.</p><a href="cloud-migration.html">View project <i data-lucide="arrow-up-right"></i></a></div></article>
+    </div><div class="more-work"><span>More projects</span><a href="360-assessment.html">360-assessment platform <i data-lucide="arrow-up-right"></i></a><a href="office-setup.html">Office network &amp; security <i data-lucide="arrow-up-right"></i></a></div></div></section>
 
-    <div class="project-card">
-        <img class="project-thumb" src="images/case-sms-gateway.webp" alt="Conceptual secure messaging gateway equipment" loading="lazy">
-        <h3>Enterprise SMS Gateway Optimization</h3>
-        <p>Re-engineered a global SMS delivery infrastructure using Jasmin SMS and Docker. Achieved 3x higher throughput with low-latency SMPP connectivity for financial institutions.</p>
-        <a href="sms-gateway.html" style="color: var(--secondary); text-decoration: none; font-weight: bold; display: inline-block; margin-top: 15px; margin-bottom: 20px; transition: 0.3s;">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
-        <div><span class="tag">Jasmin SMS</span> <span class="tag">Docker</span> <span class="tag">SMPP</span> <span class="tag">Azure</span></div>
-    </div>
+    <section class="section approach-section" aria-labelledby="approach-title"><div class="shell approach-grid"><div><p class="eyebrow light"><span class="eyebrow-line"></span> WHY MERKEI</p><h2 id="approach-title">A partner who sees <em>the whole picture.</em></h2><p>Good-looking digital experiences still need reliable systems behind them. We bring the design, build and operational sides into the same conversation.</p></div><div class="approach-points"><div><i data-lucide="scan-search"></i><span>Thoughtful discovery before implementation</span></div><div><i data-lucide="shield-check"></i><span>Security and maintainability considered early</span></div><div><i data-lucide="handshake"></i><span>Clear communication through delivery</span></div></div></div></section>
 
-    <div class="project-card">
-        <img class="project-thumb" src="images/case-360-assessment.webp" alt="Conceptual assessment dashboard on a laptop" loading="lazy">
-        <h3>Secure 360-Assessment Platform Deployment</h3>
-        <p>Architected a high-availability infrastructure for a multi-rater assessment system. Leveraged Cloudflare Zero Trust and Nginx to handle thousands of concurrent users securely.</p>
-        <a href="360-assessment.html" style="color: var(--secondary); text-decoration: none; font-weight: bold; display: inline-block; margin-top: 15px; margin-bottom: 20px; transition: 0.3s;">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
-        <div><span class="tag">Cloudflare</span> <span class="tag">Docker</span> <span class="tag">Nginx</span> <span class="tag">WAF Security</span></div>
-    </div>
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title"><div class="shell faq-grid"><div><p class="eyebrow"><span class="eyebrow-line"></span> FREQUENTLY ASKED</p><h2 id="faq-title">Questions before<br><em>we begin?</em></h2></div><div class="faq-list"><details><summary>What kind of projects does Merkei take on?<i data-lucide="plus"></i></summary><p>We work on business websites, eCommerce, custom platforms, cloud infrastructure, secure messaging and office IT. Send us a short brief and we can discuss the right scope.</p></details><details><summary>Can you improve an existing website or system?<i data-lucide="plus"></i></summary><p>Yes. We can review what you already have, identify the main constraints and propose a sensible next step.</p></details><details><summary>How long will my project take?<i data-lucide="plus"></i></summary><p>Timing depends on scope, integrations and the materials already available. We discuss a schedule after reviewing your brief.</p></details><details><summary>Do you provide support after launch?<i data-lucide="plus"></i></summary><p>Support can be included in the project scope. We will clarify the handover and ongoing needs before work begins.</p></details><details><summary>How do I get a quote?<i data-lucide="plus"></i></summary><p>Use the form below, email us or send a WhatsApp message. Include your goals, timing and any existing system details so we can respond usefully.</p></details></div></div></section>
 
-    <div class="project-card">
-        <img class="project-thumb" src="images/case-cloud-migration.webp" alt="Conceptual cloud-connected corporate workspace" loading="lazy">
-        <h3>Cloud Infrastructure &amp; Workspace Migration</h3>
-        <p>Architected a fully cloud-native corporate environment. Transitioned legacy systems to Microsoft Office 365 with centralized identity management, secure cloud networking, and seamless automated backups for business continuity.</p>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="shell contact-grid"><div class="contact-intro"><p class="eyebrow light"><span class="eyebrow-line"></span> START A CONVERSATION</p><h2 id="contact-title">Let's build what your business <em>needs next.</em></h2><p>Tell us what you are building or improving. We'll reply by email to discuss the next step.</p><div class="contact-options"><a href="mailto:info@merkeisolutions.com"><i data-lucide="mail"></i> info@merkeisolutions.com</a><a href="https://wa.me/94701113511" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i> WhatsApp: +94 70 111 3511</a></div></div><form class="contact-form" action="https://api.web3forms.com/submit" method="POST"><h3>Tell us about your project</h3><input type="hidden" name="access_key" value="fd16fcd3-3691-4b6d-87a8-f855182a7887"><input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" aria-hidden="true"><div class="form-row"><label for="contact-name">Full name<input id="contact-name" type="text" name="name" autocomplete="name" placeholder="Your name" required></label><label for="contact-email">Business email<input id="contact-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required></label></div><label for="contact-service">What can we help with?<select id="contact-service" name="service" required><option value="">Choose a service</option><option>Website or eCommerce</option><option>Custom app or portal</option><option>Cloud infrastructure</option><option>Systems and DevOps</option><option>Secure messaging</option><option>Office IT and networks</option><option>Something else</option></select></label><label for="contact-message">Project details<textarea id="contact-message" name="message" rows="5" placeholder="What are you looking to build or improve?" required></textarea></label><button class="button button-coral" type="submit">Send project enquiry <i data-lucide="arrow-up-right"></i></button></form></div></section>
+  </main>
 
-        <a href="cloud-migration.html" style="color: var(--secondary); text-decoration: none; font-weight: bold; display: inline-block; margin-top: 15px; margin-bottom: 20px; transition: 0.3s;">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
+  <footer class="site-footer"><div class="shell footer-grid"><div><a class="logo footer-logo" href="#top"><span class="logo-symbol" aria-hidden="true">M<span>.</span></span><span>MERKEI <strong>SOLUTIONS</strong></span></a><p>Websites, platforms and infrastructure built for real business needs.</p></div><div class="footer-nav"><span>EXPLORE</span><a href="#about">About</a><a href="#services">Services</a><a href="#case-studies">Work</a><a href="#faq">FAQ</a></div><div class="footer-nav"><span>CONTACT</span><a href="mailto:info@merkeisolutions.com">info@merkeisolutions.com</a><a href="https://wa.me/94701113511" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#contact" data-bot-trigger aria-haspopup="dialog" aria-controls="contact-bot" aria-expanded="false">Quick project guide</a></div></div><div class="shell footer-bottom"><span>&copy; <span id="year">2026</span> Merkei Solutions</span><span>Designed by Vinod Lakmal</span></div></footer>
 
-        <div>
-            <span class="tag">Office 365</span> <span class="tag">Cloud Networking</span> <span class="tag">Azure AD</span> <span class="tag">Cloud Security</span>
-        </div>
-    </div>
-
-    <div class="project-card">
-        <img class="project-thumb" src="images/case-onprem-network.webp" alt="Conceptual on-premise server room and network cabling" loading="lazy">
-        <h3>On-Premise Datacenter &amp; Network Security</h3>
-        <p>Deployed a highly secure, physical on-premise infrastructure for a mid-sized enterprise. Built from the ground up with structured Cat6 cabling, FortiGate firewall VLAN segmentation, Active Directory, and a centralized 3CX VoIP communication system.</p>
-
-        <a href="office-setup.html" style="color: var(--secondary); text-decoration: none; font-weight: bold; display: inline-block; margin-top: 15px; margin-bottom: 20px; transition: 0.3s;">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
-
-        <div>
-            <span class="tag">Structured Cabling</span> <span class="tag">FortiGate</span> <span class="tag">Windows Server</span> <span class="tag">3CX VoIP</span> <span class="tag">VLAN</span>
-        </div>
-    </div>
-
-    <div class="project-card">
-        <img class="project-thumb" src="images/case-web-commerce.webp" alt="Conceptual web storefront on desktop and phone" loading="lazy">
-        <h3>Custom Web Application &amp; E-Commerce Platform</h3>
-        <p>Designed and engineered a high-performance web application tailored for a seamless user experience. Integrated secure payment gateways, responsive modern UI, and optimized backend APIs to handle large volumes of daily transactions securely.</p>
-
-        <a href="web-portfolio.html" style="color: var(--secondary); text-decoration: none; font-weight: bold; display: inline-block; margin-top: 15px; margin-bottom: 20px; transition: 0.3s;">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
-
-        <div>
-            <span class="tag">Web Development</span> <span class="tag">React &amp; Node.js</span> <span class="tag">UI/UX Design</span> <span class="tag">E-Commerce</span>
-        </div>
-    </div>
-
-</section>
-
-<section id="contact" class="contact-section">
-    <div class="contact-intro">
-        <p class="eyebrow">START A CONVERSATION</p>
-        <h2>Let's make your next system more dependable.</h2>
-        <p>Tell us what you are building or improving, and we will get back to you by email.</p>
-        <a href="mailto:info@merkeisolutions.com">info@merkeisolutions.com</a>
-    </div>
-    <form action="https://api.web3forms.com/submit" method="POST">
-        <h2>Tell us about your project</h2>
-        <input type="hidden" name="access_key" value="fd16fcd3-3691-4b6d-87a8-f855182a7887">
-        <!-- Web3Forms honeypot anti-spam -->
-        <input type="checkbox" name="botcheck" style="display:none">
-        <label for="contact-name" style="display:block; margin-bottom:6px; color:#aaa; font-size:0.9rem;">Full Name</label>
-        <input id="contact-name" type="text" name="name" placeholder="Full Name" required>
-        <label for="contact-email" style="display:block; margin-bottom:6px; color:#aaa; font-size:0.9rem;">Business Email</label>
-        <input id="contact-email" type="email" name="email" placeholder="Business Email" required>
-        <label for="contact-message" style="display:block; margin-bottom:6px; color:#aaa; font-size:0.9rem;">Message</label>
-        <textarea id="contact-message" name="message" rows="5" placeholder="Tell us about your infrastructure goals..." required></textarea>
-        <button type="submit">Submit Solution Proposal</button>
-    </form>
-</section>
-</main>
-
-<footer>
-    © 2026 Merkei Solutions. All Rights Reserved. <br>
-    <span style="font-size: 0.85rem; color: #444;">Strategically Designed by Vinod Lakmal.</span>
-</footer>
-
-<a href="https://wa.me/94701113511" class="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="32" height="32" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
-
+  <section id="contact-bot" class="contact-bot" role="dialog" aria-labelledby="bot-title" aria-describedby="bot-description" tabindex="-1" hidden><div class="bot-header"><div><p class="bot-kicker">MERKEI SOLUTIONS</p><h2 id="bot-title">Quick project guide</h2><p id="bot-description">Automated help, not a live agent.</p></div><button id="bot-close" class="bot-close" type="button" aria-label="Close project guide">&times;</button></div><div class="bot-content"><div id="bot-log" class="bot-log" role="log" aria-label="Project guide conversation" aria-live="polite" aria-relevant="additions"><p class="bot-message bot-message-assistant">Hi! What are you working on? Choose a topic or ask a quick question.</p></div><div class="bot-topics" aria-label="Common topics"><button type="button" data-bot-topic="web">Websites &amp; apps</button><button type="button" data-bot-topic="cloud">Cloud &amp; infrastructure</button><button type="button" data-bot-topic="messaging">Secure messaging</button><button type="button" data-bot-topic="pricing">Pricing &amp; timeline</button></div><form id="bot-form" class="bot-compose"><label for="bot-question">Ask a quick question</label><div class="bot-compose-row"><input id="bot-question" type="text" maxlength="300" autocomplete="off" placeholder="Type your question" required><button type="submit">Send</button></div></form><button id="bot-continue" class="bot-continue" type="button">Continue to contact form</button><p class="bot-note">Your chat stays in this browser. Nothing is sent until you submit the contact form.</p></div></section>
 </body>
 </html>

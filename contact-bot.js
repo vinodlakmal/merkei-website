@@ -13,6 +13,10 @@
   if (!panel || !triggers.length || !closeButton || !log || !form || !questionInput || !continueButton || !contactName || !contactMessage) return;
 
   const topics = {
+    web: {
+      label: 'Websites & apps',
+      reply: 'We build business websites, online stores and custom platforms. Tell us what your customers or team need to do, and whether you have an existing site or system.'
+    },
     cloud: {
       label: 'Cloud & infrastructure',
       reply: 'We design and support cloud, on-prem and hybrid environments. Tell us about your current setup, preferred providers and reliability goals in the contact form.'
@@ -70,7 +74,8 @@
     const text = question.toLowerCase();
     if (/price|pricing|cost|quote|budget|timeline|deadline|how long/.test(text)) return 'pricing';
     if (/sms|otp|message|messaging|gateway|jasmin/.test(text)) return 'messaging';
-    if (/esim|sim card|telecom|website|web app|software|portal/.test(text)) return 'esim';
+    if (/esim|sim card|telecom/.test(text)) return 'esim';
+    if (/website|ecommerce|online store|web app|software|portal/.test(text)) return 'web';
     if (/cloud|azure|gcp|server|network|infrastructure|office|docker/.test(text)) return 'cloud';
     return '';
   }
@@ -115,7 +120,7 @@
     } else if (/email|contact|reach you/.test(question.toLowerCase())) {
       addMessage('assistant', 'You can use the contact form below or email info@merkeisolutions.com. This guide does not send messages.');
     } else {
-      addMessage('assistant', 'I can help with cloud infrastructure, secure messaging, eSIM and web apps. For a specific answer, add your question to the contact form and the team can reply by email.');
+      addMessage('assistant', 'I can help with websites, cloud infrastructure, secure messaging and custom platforms. For a specific answer, add your question to the contact form and the team can reply by email.');
     }
     questionInput.value = '';
     questionInput.focus();
